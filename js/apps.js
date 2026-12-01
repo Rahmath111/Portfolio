@@ -96,6 +96,22 @@
   }
 
   /* ---------------- Projects ---------------- */
+  const LINK_TYPES = {
+    web: { label: 'Visit website', icon: 'fa-solid fa-globe' },
+    android: { label: 'Google Play', icon: 'fa-brands fa-google-play' },
+    ios: { label: 'App Store', icon: 'fa-brands fa-app-store-ios' }
+  };
+  const liveLinks = (pr) => Object.keys(LINK_TYPES).filter((k) => pr.links?.[k]);
+  const hostOf = (url) => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return url; } };
+
+  function linkButtons(pr) {
+    const keys = liveLinks(pr);
+    if (!keys.length) return '';
+    return `<div class="btn-row proj-links">${keys.map((k, i) => `
+      <a class="btn ${i === 0 ? 'btn-primary' : ''}" href="${esc(pr.links[k])}" target="_blank" rel="noopener">
+        <i class="${LINK_TYPES[k].icon}" aria-hidden="true"></i>${LINK_TYPES[k].label}</a>`).join('')}</div>`;
+  }
+
   function phoneMock(pr) {
     if (pr.screenshots?.length) {
       return `<div class="shots">${pr.screenshots.map((src, i) => `
@@ -104,7 +120,7 @@
     if (pr.kind === 'web') {
       return `
       <div class="device-browser" aria-hidden="true">
-        <div class="browser-bar"><span></span><span></span><span></span><div class="browser-url">admin · dashboard</div></div>
+        <div class="browser-bar"><span></span><span></span><span></span><div class="browser-url">${esc(pr.links?.web ? hostOf(pr.links.web) : 'admin · dashboard')}</div></div>
         <div class="browser-body">
           <div class="mock-sidebar">${'<i></i>'.repeat(5)}</div>
           <div class="mock-main">
@@ -137,7 +153,7 @@
         <div class="proj-grid">
           ${D.projects.map((pr) => `
             <button class="proj-card" type="button" data-go="/projects/${pr.id}" style="--c1:${pr.colors[0]};--c2:${pr.colors[1]}">
-              <span class="proj-card-art">${appIcon(pr.colors, pr.icon, 'lg')}</span>
+              <span class="proj-card-art">${appIcon(pr.colors, pr.icon, 'lg')}${liveLinks(pr).length ? '<span class="live-badge"><span class="live-dot"></span>Live</span>' : ''}</span>
               <span class="proj-card-body">
                 <span class="eyebrow">${esc(pr.org)} · ${esc(pr.period)}</span>
                 <strong>${esc(pr.name)}</strong>
@@ -168,7 +184,8 @@
             <p class="eyebrow">${esc(pr.org)} · ${esc(pr.period)}</p>
             <h1 class="display">${esc(pr.name)}</h1>
             <p class="lead">${esc(pr.tagline)}</p>
-            ${chips([pr.kind === 'web' ? 'Web platform' : 'Flutter mobile app', pr.domain])}
+            ${chips([pr.platform || (pr.kind === 'web' ? 'Web platform' : 'Flutter mobile app'), pr.domain])}
+            ${linkButtons(pr)}
           </div>
         </header>
         <div class="proj-layout">

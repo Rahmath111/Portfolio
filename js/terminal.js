@@ -58,7 +58,7 @@
         ...x.points.map((p) => `  <span class="t-dim">•</span> ${t(p)}`), ''
       ]),
       projects: () => [
-        ...D.projects.map((p) => `  <span class="t-cmd">${p.id.padEnd(6, ' ')}</span> <span class="t-strong">${t(p.name)}</span> <span class="t-dim">— ${t(p.tagline)}</span>`),
+        ...D.projects.map((p) => `  <span class="t-cmd">${p.id.padEnd(9, ' ')}</span> <span class="t-strong">${t(p.name)}</span> <span class="t-dim">— ${t(p.tagline)}</span>${p.links?.web ? ` ${link(p.links.web, '↗ live')}` : ''}`),
         '', '<span class="t-dim">Tip: run</span> open ubill'
       ],
       skills: () => D.skills.groups.map((g) => `<span class="t-accent">${t(g.name.padEnd(19, ' '))}</span>${t(g.items.join(', '))}`),

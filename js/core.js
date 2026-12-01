@@ -101,6 +101,21 @@
         keywords: [pr.org, pr.domain, pr.summary, ...pr.stack, ...pr.features].join(' ')
       })
     );
+    const STORES = {
+      web: ['Website', 'fa-solid fa-globe', 'live site web'],
+      android: ['Google Play', 'fa-brands fa-google-play', 'android play store app'],
+      ios: ['App Store', 'fa-brands fa-app-store-ios', 'ios iphone apple app']
+    };
+    D.projects.forEach((pr) =>
+      Object.entries(pr.links || {}).forEach(([k, url]) => {
+        if (!STORES[k]) return;
+        const [label, icon, words] = STORES[k];
+        entries.push({
+          kind: 'Live links', title: `${pr.name} · ${label}`, subtitle: url.replace(/^https?:\/\/(www\.)?/, '').replace(/[/?].*$/, ''),
+          icon, colors: pr.colors, href: url, keywords: `${words} ${pr.domain} open download`
+        });
+      })
+    );
     D.experience.forEach((x) =>
       entries.push({
         kind: 'Experience', title: x.role, subtitle: `${x.company} · ${x.period}`, icon: 'fa-solid fa-briefcase', colors: ['#fdba74', '#f97316'],
