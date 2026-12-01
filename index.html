@@ -1,137 +1,63 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-wallpaper="aurora">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rahmath Nisha | Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Rahmath Nisha G — Flutter Developer</title>
+    <meta name="description" content="Rahmath Nisha G is a Flutter developer in Chennai building mobile apps across FinTech, EdTech and e-commerce — explore projects, experience and skills." />
+    <meta name="author" content="Rahmath Nisha G" />
+    <meta name="theme-color" content="#0b0b12" />
+    <meta name="color-scheme" content="light dark" />
 
-    <link rel="stylesheet" href="css/reset.css" />
-    <link rel="stylesheet" href="css/variables.css" />
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/responsive.css" />
-    <link rel="stylesheet" href="css/iphone.css" />
-    <link rel="stylesheet" href="css/ipad.css" />
-    <link rel="stylesheet" href="css/mac.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Rahmath Nisha G — Flutter Developer" />
+    <meta property="og:description" content="Mobile apps that feel intuitive, polished and useful. Explore my projects, experience and skills." />
+    <meta property="og:image" content="assets/profile/nisha.jpg" />
+    <meta name="twitter:card" content="summary" />
 
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-    />
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/profile/nisha.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/content.css" />
+    <link rel="stylesheet" href="css/mobile.css" />
+    <link rel="stylesheet" href="css/desktop.css" />
   </head>
   <body>
-    <div class="app-shell">
-      <div class="dynamic-island"></div>
-
-      <header class="status-bar">
-        <div class="time" id="time">9:41</div>
-        <div class="status-icons">
-          <span class="network-pill">5G</span>
-          <i class="fa-solid fa-wifi"></i>
-          <i class="fa-solid fa-battery-full" id="battery-icon"></i>
-        </div>
-      </header>
-
-      <main class="home-screen">
-        <form class="search-pill" id="appSearchForm" role="search">
-          <span class="google-mark" aria-hidden="true">G</span>
-          <input id="appSearch" type="search" placeholder="Search apps or Google" aria-label="Search apps or Google" />
-          <button class="search-submit" type="submit" aria-label="Search">
-            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-          </button>
-        </form>
-
-        <div class="home-info-row">
-          <div class="date-card">
-            <p class="weekday" id="weekday">Monday</p>
-            <h2 id="date-label">Jul 17</h2>
-          </div>
-          <div class="time-card" aria-label="Current local time">
-            <i class="fa-regular fa-clock" aria-hidden="true"></i>
-            <span id="home-time">9:41</span>
-          </div>
-        </div>
-
-        <section class="apps-grid">
-          <button class="app" data-app="about">
-            <span class="icon icon-blue"><i class="fa-solid fa-user"></i></span>
-            <span>About</span>
-          </button>
-          <button class="app" data-app="experience">
-            <span class="icon icon-orange"><i class="fa-solid fa-briefcase"></i></span>
-            <span>Experience</span>
-          </button>
-          <button class="app" data-app="skills">
-            <span class="icon icon-green"><i class="fa-solid fa-code"></i></span>
-            <span>Skills</span>
-          </button>
-          <button class="app" data-app="resume">
-            <span class="icon icon-purple"><i class="fa-solid fa-file"></i></span>
-            <span>Resume</span>
-          </button>
-          <button class="app" data-app="projects">
-            <span class="icon icon-pink"><i class="fa-solid fa-rocket"></i></span>
-            <span>Projects</span>
-          </button>
-          <button class="app" data-app="contact">
-            <span class="icon icon-cyan"><i class="fa-solid fa-envelope"></i></span>
-            <span>Contact</span>
-          </button>
-          <button class="app" data-app="education">
-            <span class="icon icon-gold"><i class="fa-solid fa-graduation-cap"></i></span>
-            <span>Education</span>
-          </button>
-          <button class="app" data-app="info">
-            <span class="icon icon-sky"><i class="fa-solid fa-gear"></i></span>
-            <span>Info</span>
-          </button>
-        </section>
-      </main>
-
-      <section class="app-window" id="appWindow" aria-hidden="true">
-        <div class="app-window-header">
-          <div class="window-controls">
-            <button class="control close" data-action="close" aria-label="Close"></button>
-            <button class="control minimize" data-action="minimize" aria-label="Minimize"></button>
-            <button class="control maximize" data-action="maximize" aria-label="Maximize"></button>
-          </div>
-          <h3 class="app-title" id="appTitle">About</h3>
-        </div>
-        <div class="app-window-body">
-          <div class="window-content" id="windowContent"></div>
-        </div>
-      </section>
-
-      <section class="recent-screen" id="recentScreen" aria-label="Recent apps" aria-hidden="true">
-        <div class="recent-header">
-          <h2>Recent apps</h2>
-          <span id="recentCount">0 open</span>
-        </div>
-        <div class="recent-list" id="recentList"></div>
-        <button class="clear-recent" id="clearRecent" type="button">Clear all</button>
-      </section>
-
-      <footer class="dock">
-        <a class="dock-icon" href="https://github.com" target="_blank" rel="noreferrer"><i class="fa-brands fa-github"></i></a>
-        <a class="dock-icon" href="mailto:rahmathnisha0502@gmail.com"><i class="fa-solid fa-envelope"></i></a>
-        <a class="dock-icon" href="https://www.linkedin.com" target="_blank" rel="noreferrer"><i class="fa-brands fa-linkedin"></i></a>
-        <a class="dock-icon" href="#"><i class="fa-solid fa-file"></i></a>
-      </footer>
-
-      <nav class="mobile-nav" aria-label="Mobile navigation">
-        <button class="nav-btn" id="navBack" aria-label="Back">
-          <i class="fa-solid fa-arrow-left"></i>
-        </button>
-        <button class="nav-btn nav-home" id="navHome" aria-label="Home">
-          <i class="fa-solid fa-house"></i>
-        </button>
-        <button class="nav-btn" id="navRecent" aria-label="Recent">
-          <i class="fa-solid fa-clock-rotate-left"></i>
-        </button>
-      </nav>
+    <div id="boot" aria-hidden="true">
+      <span class="monogram xl">N</span>
+      <div class="boot-bar"><span></span></div>
     </div>
 
-    <script src="js/main.js"></script>
-    <script src="js/clock.js"></script>
+    <div id="root"></div>
+
+    <noscript>
+      <main class="noscript">
+        <img src="assets/profile/nisha.jpg" alt="Portrait of Rahmath Nisha G" width="160" />
+        <h1>Rahmath Nisha G</h1>
+        <p>Flutter Developer · Chennai, India</p>
+        <p>Junior Flutter Developer at Teksinfo Global Services, building UBill — an AI-powered billing and financial compliance app.
+          Previously built e-commerce, food-ordering and LMS apps and a PHP MBBS question bank.</p>
+        <p>
+          <a href="mailto:rahmathnisha0502@gmail.com">Email</a> ·
+          <a href="https://www.linkedin.com/in/rahmath-nisha">LinkedIn</a> ·
+          <a href="https://github.com/Rahmath111">GitHub</a> ·
+          <a href="assets/resume/G%20Rahmath%20Nisha.pdf">Résumé</a>
+        </p>
+      </main>
+    </noscript>
+
+    <script src="js/data.js"></script>
+    <script src="js/core.js"></script>
     <script src="js/apps.js"></script>
+    <script src="js/terminal.js"></script>
+    <script src="js/mobile.js"></script>
+    <script src="js/desktop.js"></script>
+    <script src="js/main.js"></script>
   </body>
 </html>

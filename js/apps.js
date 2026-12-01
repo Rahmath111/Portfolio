@@ -1,414 +1,408 @@
-const appContents = {
-  about: {
-    title: 'About',
-    body: `
-      <div class="profile-card about-profile">
-        <div class="avatar-shell">
-          <img
-            class="profile-photo"
-            src="assets/profile/nisha.jpg"
-            alt="Rahmath Nisha"
-          />
-        </div>
-        <div class="hero-badge">Flutter • UI • Product</div>
-        <h2>Rahmath Nisha G</h2>
-        <p>I build digital products that feel intuitive, polished, and useful — combining mobile-first thinking, clean UI systems, and practical product execution.</p>
+/* App registry. Each app renders a "view" that both shells display:
+   render(sub, ctx) → { title, html, parent?, mount?(root, ctx) }
+   Links inside views use data-go="/app/sub" for in-portfolio navigation. */
+(() => {
+  const { esc, appIcon, copyText, settings } = Core;
+  const D = window.PORTFOLIO;
+  const P = D.profile;
 
-        <div class="profile-stats">
-          <div>
-            <span>Focus</span>
-            <strong>Mobile UX</strong>
-          </div>
-          <div>
-            <span>Stack</span>
-            <strong>Flutter</strong>
-          </div>
-          <div>
-            <span>Style</span>
-            <strong>Clean UI</strong>
-          </div>
-        </div>
+  const chips = (items, cls = '') => `<div class="chips ${cls}">${items.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</div>`;
+  const pageHead = (eyebrow, title, text = '') => `
+    <header class="page-head">
+      <p class="eyebrow">${esc(eyebrow)}</p>
+      <h1 class="display">${title}</h1>
+      ${text ? `<p class="lead">${esc(text)}</p>` : ''}
+    </header>`;
+  const project = (id) => D.projects.find((p) => p.id === id);
 
-        <div class="tag-list">
-          <span>Product Thinking</span>
-          <span>Design Systems</span>
-          <span>Frontend</span>
-          <span>Problem Solving</span>
-        </div>
-      </div>
-    `
-  },
-  experience: {
-    title: 'Experience',
-    body: `
-      <div class="experience-page">
-        <header class="experience-intro">
-          <span class="experience-eyebrow"><span></span> PROFESSIONAL EXPERIENCE</span>
-          <h2>Thoughtful code.<br />Useful products.</h2>
-          <p>Mobile apps, full-stack delivery, and systems built around real needs.</p>
-        </header>
-
-        <div class="experience-list">
-          <article class="experience-entry experience-current">
-            <div class="experience-entry-top">
-              <span class="experience-period">CURRENT</span>
-              <span class="experience-index">01</span>
+  /* ---------------- About ---------------- */
+  function about() {
+    return {
+      title: 'About',
+      html: `
+      <div class="page about">
+        <section class="about-hero">
+          <div class="about-photo"><img src="${P.photo}" alt="Portrait of ${esc(P.name)}" width="960" height="1280" /></div>
+          <div class="about-intro">
+            ${P.available ? '<span class="status-pill"><span class="live-dot"></span>Open to opportunities</span>' : ''}
+            <h1 class="display">${esc(P.name)}</h1>
+            <p class="about-role">${esc(P.role)} <span aria-hidden="true">·</span> <span class="muted">${esc(P.location)}</span></p>
+            <p class="about-headline">${esc(P.headline)}</p>
+            <p class="muted">${esc(P.summary)}</p>
+            <div class="btn-row">
+              <button class="btn btn-primary" type="button" data-go="/projects"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>View projects</button>
+              <a class="btn" href="${P.resume}" download><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>Résumé</a>
+              <button class="btn" type="button" data-go="/contact"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i>Contact</button>
             </div>
-            <h3>Junior Flutter Developer</h3>
-            <p class="experience-company">TEKSINFO GLOBAL SERVICES</p>
-            <p class="experience-location">Chennai, Tamil Nadu, India</p>
-            <p class="experience-project"><i class="fa-solid fa-cube" aria-hidden="true"></i> Building UBill, an AI-powered billing and financial compliance application.</p>
-            <ul>
-              <li>Contributing to GST/TDS, invoicing, payroll, and inventory workflows.</li>
-              <li>Implementing BLoC architecture for scalable state management and modular Flutter development.</li>
-              <li>Integrating and optimizing REST APIs for reliable backend communication and responsive performance.</li>
-            </ul>
-            <div class="experience-tags"><span>Flutter</span><span>BLoC</span><span>REST APIs</span><span>FinTech</span></div>
-          </article>
+          </div>
+        </section>
 
-          <article class="experience-entry">
-            <div class="experience-entry-top">
-              <span class="experience-period">SEP 2025 — JAN 2026</span>
-              <span class="experience-index">02</span>
-            </div>
-            <h3>Application &amp; Website Developer</h3>
-            <p class="experience-company">ADSSAN</p>
-            <p class="experience-location">Trichy, Tamil Nadu,India</p>
-            <ul>
-              <li>Developed and deployed a PHP MBBS Question Bank with an admin dashboard, authentication, and database management.</li>
-              <li>Built Flutter e-commerce and food-ordering apps with payment integration, dynamic products, and API-driven architecture.</li>
-              <li>Managed end-to-end SDLC, backend integration, performance optimization, and Plesk deployment including DNS, SSL, databases, and server maintenance.</li>
-            </ul>
-            <div class="experience-tags"><span>Flutter</span><span>PHP</span><span>Payments</span><span>Plesk</span></div>
-          </article>
+        <section class="stats" aria-label="At a glance">
+          ${D.stats.map((s) => `<div class="stat"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>`).join('')}
+        </section>
 
-          <article class="experience-entry">
-            <div class="experience-entry-top">
-              <span class="experience-period">JUNE 2025 — SEP 2025</span>
-              <span class="experience-index">03</span>
-            </div>
-            <h3>Flutter Developer</h3>
-            <p class="experience-company">PRIYONIX</p>
-            <p class="experience-location">Thanjavur, Tamil Nadu, India</p>
-            <ul>
-              <li>Developed a full-scale LMS mobile app with authentication, course modules, video streaming, assignments, and progress tracking.</li>
-              <li>Integrated REST APIs and local storage, building responsive UI with structured Flutter architecture and clean coding practices.</li>
-            </ul>
-            <div class="experience-tags"><span>Flutter</span><span>LMS</span><span>REST APIs</span><span>Local Storage</span></div>
-          </article>
-        </div>
-      </div>
-    `
-  },
-  skills: {
-    title: 'Skills',
-    body: `
-      <div class="skill-card">
-        <h3>Core Strengths</h3>
-        <div class="skill-row"><strong>Flutter</strong><span>95%</span></div>
-        <div class="progress-bar"><span style="width:95%"></span></div>
-        <div class="skill-row"><strong>HTML & CSS</strong><span>90%</span></div>
-        <div class="progress-bar"><span style="width:90%"></span></div>
-        <div class="skill-row"><strong>JavaScript</strong><span>84%</span></div>
-        <div class="progress-bar"><span style="width:84%"></span></div>
-        <div class="skill-row"><strong>Firebase & APIs</strong><span>88%</span></div>
-        <div class="progress-bar"><span style="width:88%"></span></div>
-      </div>
-    `
-  },
-  resume: {
-    title: 'Resume',
-    body: `
-      <div class="resume-card">
-        <h3>Professional Resume</h3>
-        <p>Download a complete overview of my education, experience, technical expertise, and achievements.</p>
-        <a href="assets/resume/resume.pdf" download>Download Resume</a>
-      </div>
-    `
-  },
-  projects: {
-    title: 'Projects',
-    body: `
-      <div class="project-card">
-        <h3>Selected Work</h3>
-        <p>UBill • Learning Management System • E-Commerce App • MBBS Question Bank • AI Billing Solutions</p>
-      </div>
-    `
-  },
-  contact: {
-    title: 'Contact',
-    body: `
-      <div class="contact-card">
-        <h3>Let’s Connect</h3>
-        <div class="contact-list">
-          <div class="contact-item"><span>Email</span><strong>rahmathnisha0502@gmail.com</strong></div>
-          <div class="contact-item"><span>Phone</span><strong>+91 95972 79682</strong></div>
-          <div class="contact-item"><span>LinkedIn</span><strong>rahmath-nisha</strong></div>
-        </div>
-      </div>
-    `
-  },
-  education: {
-    title: 'Education',
-    body: `
-      <div class="info-card">
-        <h3>Education</h3>
-        <p>B.Tech in Information Technology • CGPA 8.6 • 2021 – 2025</p>
-        <p>JJ College of Engineering and Technology</p>
-      </div>
-    `
-  },
-  info: {
-    title: 'Additional Info',
-    body: `
-      <div class="info-card">
-        <h3>About Me</h3>
-        <p>Focused on crafting polished digital products with strong UI, performance, scalability, and thoughtful user journeys.</p>
-      </div>
-    `
+        <h2 class="section-title">What I do</h2>
+        <section class="feature-grid">
+          ${D.focus.map((f) => `
+            <article class="card feature">
+              <span class="feature-icon"><i class="${f.icon}" aria-hidden="true"></i></span>
+              <h3>${esc(f.title)}</h3>
+              <p class="muted">${esc(f.text)}</p>
+            </article>`).join('')}
+        </section>
+
+        <button class="card now-card" type="button" data-go="/projects/${P.now.project}">
+          ${appIcon(project(P.now.project).colors, project(P.now.project).icon, 'md')}
+          <span class="now-text"><span class="eyebrow">Right now</span><strong>${esc(P.now.text)}</strong><span class="muted">at ${esc(P.now.org)}</span></span>
+          <i class="fa-solid fa-chevron-right muted" aria-hidden="true"></i>
+        </button>
+      </div>`
+    };
   }
-};
 
-const apps = document.querySelectorAll('.app');
-const appWindow = document.getElementById('appWindow');
-const appTitle = document.getElementById('appTitle');
-const windowContent = document.getElementById('windowContent');
-const controlButtons = document.querySelectorAll('.window-controls .control');
-const searchInput = document.getElementById('appSearch');
-const searchForm = document.getElementById('appSearchForm');
-const navBack = document.getElementById('navBack');
-const navHome = document.getElementById('navHome');
-const navRecent = document.getElementById('navRecent');
-const recentScreen = document.getElementById('recentScreen');
-const recentList = document.getElementById('recentList');
-const recentCount = document.getElementById('recentCount');
-const clearRecent = document.getElementById('clearRecent');
-let appHistory = [];
-let activeAppKey = null;
-let isRecentView = false;
-let recentReturnAppKey = null;
-
-function openApp(appKey) {
-  const content = appContents[appKey];
-
-  if (content) {
-    appTitle.textContent = content.title;
-    windowContent.innerHTML = content.body;
-    appWindow.classList.remove('minimized', 'maximized');
-    appWindow.classList.add('active');
-    appWindow.setAttribute('aria-hidden', 'false');
-    recentScreen.classList.remove('active');
-    recentScreen.setAttribute('aria-hidden', 'true');
-    isRecentView = false;
-    recentReturnAppKey = null;
-    activeAppKey = appKey;
-
-    appHistory = appHistory.filter((item) => item !== appKey);
-    appHistory.push(appKey);
+  /* ---------------- Experience ---------------- */
+  function experience() {
+    return {
+      title: 'Experience',
+      html: `
+      <div class="page">
+        ${pageHead('Experience', 'Thoughtful code.<br>Useful products.', 'Mobile apps, full-stack delivery, and systems built around real needs.')}
+        <ol class="timeline">
+          ${D.experience.map((x) => {
+            const linked = x.project ? [x.project] : x.projects || [];
+            return `
+            <li class="tl-item ${x.current ? 'is-current' : ''}">
+              <span class="tl-marker" aria-hidden="true"></span>
+              <article class="card tl-card">
+                <div class="tl-top">
+                  <span class="period ${x.current ? 'period-current' : ''}">${x.current ? '<span class="live-dot"></span>' : ''}${esc(x.period)}</span>
+                  <span class="muted small"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${esc(x.location)}</span>
+                </div>
+                <h3>${esc(x.role)}</h3>
+                <p class="tl-company">${esc(x.company)}</p>
+                ${x.highlight ? `<p class="callout"><i class="fa-solid fa-cube" aria-hidden="true"></i>${esc(x.highlight)}</p>` : ''}
+                <ul class="bullets">${x.points.map((pt) => `<li>${esc(pt)}</li>`).join('')}</ul>
+                ${chips(x.tags)}
+                ${linked.length ? `<div class="tl-links">${linked.map((id) => {
+                  const pr = project(id);
+                  return `<button class="mini-link" type="button" data-go="/projects/${id}">${appIcon(pr.colors, pr.icon, 'xs')}${esc(pr.name)}<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>`;
+                }).join('')}</div>` : ''}
+              </article>
+            </li>`;
+          }).join('')}
+        </ol>
+      </div>`
+    };
   }
-}
 
-apps.forEach((app) => {
-  app.addEventListener('click', () => {
-    const appKey = app.getAttribute('data-app');
-    openApp(appKey);
-  });
-});
-
-function filterApps(query = '') {
-  const normalized = query.trim().toLowerCase();
-
-  apps.forEach((app) => {
-    const label = app.textContent.trim().toLowerCase();
-    const key = app.getAttribute('data-app')?.toLowerCase() ?? '';
-    const matches = !normalized || label.includes(normalized) || key.includes(normalized);
-
-    app.classList.toggle('is-hidden', !matches);
-    app.setAttribute('aria-hidden', String(!matches));
-  });
-}
-
-if (searchInput) {
-  searchInput.addEventListener('input', (event) => {
-    filterApps(event.target.value);
-  });
-}
-
-if (searchForm) {
-  searchForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const rawQuery = searchInput.value.trim();
-    const query = rawQuery.toLowerCase();
-    if (!rawQuery) return;
-
-    const matchingApp = Array.from(apps).find((app) => {
-      const label = app.textContent.trim().toLowerCase();
-      const key = app.getAttribute('data-app')?.toLowerCase() ?? '';
-      return label.includes(query) || key.includes(query);
-    });
-
-    if (matchingApp) {
-      openApp(matchingApp.getAttribute('data-app'));
-    } else {
-      const googleSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(rawQuery)}`;
-      window.open(googleSearchUrl, '_blank', 'noopener,noreferrer');
+  /* ---------------- Projects ---------------- */
+  function phoneMock(pr) {
+    if (pr.screenshots?.length) {
+      return `<div class="shots">${pr.screenshots.map((src, i) => `
+        <div class="device-phone"><img src="${src}" alt="${esc(pr.name)} screenshot ${i + 1}" loading="lazy" /></div>`).join('')}</div>`;
     }
-  });
-}
-
-function hideWindow() {
-  appWindow.classList.remove('active', 'minimized', 'maximized');
-  appWindow.setAttribute('aria-hidden', 'true');
-  activeAppKey = null;
-}
-
-function closeWindow() {
-  if (activeAppKey) {
-    appHistory = appHistory.filter((appKey) => appKey !== activeAppKey);
-  }
-  hideWindow();
-  renderRecentApps();
-}
-
-function goHome() {
-  recentScreen.classList.remove('active');
-  recentScreen.setAttribute('aria-hidden', 'true');
-  isRecentView = false;
-  recentReturnAppKey = null;
-  hideWindow();
-  if (searchInput) {
-    searchInput.value = '';
-    filterApps('');
-  }
-}
-
-function goBack() {
-  if (isRecentView) {
-    recentScreen.classList.remove('active');
-    recentScreen.setAttribute('aria-hidden', 'true');
-    isRecentView = false;
-    const appToRestore = recentReturnAppKey;
-    recentReturnAppKey = null;
-    if (appToRestore && appHistory.includes(appToRestore)) openApp(appToRestore);
-    return;
+    if (pr.kind === 'web') {
+      return `
+      <div class="device-browser" aria-hidden="true">
+        <div class="browser-bar"><span></span><span></span><span></span><div class="browser-url">admin · dashboard</div></div>
+        <div class="browser-body">
+          <div class="mock-sidebar">${'<i></i>'.repeat(5)}</div>
+          <div class="mock-main">
+            <div class="mock-hero">${appIcon(pr.colors, pr.icon, 'sm')}<span class="mock-line w50 light"></span></div>
+            <div class="mock-tiles">${'<div class="mock-tile"><span class="mock-line w40"></span><span class="mock-line w70"></span></div>'.repeat(3)}</div>
+            <div class="mock-table">${'<div class="mock-row"><span class="mock-line w30"></span><span class="mock-line w60"></span></div>'.repeat(4)}</div>
+          </div>
+        </div>
+      </div>`;
+    }
+    return `
+      <div class="device-phone" aria-hidden="true">
+        <div class="device-screen">
+          <div class="mock-island"></div>
+          <div class="mock-top"><span class="mock-line w40"></span><span class="mock-avatar"></span></div>
+          <div class="mock-hero">${appIcon(pr.colors, pr.icon, 'sm')}<span class="mock-line w60 light"></span><span class="mock-line w40 light"></span></div>
+          <div class="mock-tiles">${'<div class="mock-tile"><span class="mock-dot"></span><span class="mock-line w70"></span></div>'.repeat(2)}</div>
+          <div class="mock-list">${'<div class="mock-row"><span class="mock-dot"></span><span class="mock-lines"><span class="mock-line w70"></span><span class="mock-line w40"></span></span></div>'.repeat(3)}</div>
+          <div class="mock-tabbar">${'<i></i>'.repeat(4)}</div>
+        </div>
+      </div>`;
   }
 
-  const previousApp = [...appHistory].reverse().find((appKey) => appKey !== activeAppKey);
-
-  if (previousApp) {
-    openApp(previousApp);
-    return;
+  function projectsList() {
+    return {
+      title: 'Projects',
+      html: `
+      <div class="page">
+        ${pageHead('Projects', 'Apps I’ve built', 'Mobile and web products shipped across FinTech, EdTech, commerce and healthcare education.')}
+        <div class="proj-grid">
+          ${D.projects.map((pr) => `
+            <button class="proj-card" type="button" data-go="/projects/${pr.id}" style="--c1:${pr.colors[0]};--c2:${pr.colors[1]}">
+              <span class="proj-card-art">${appIcon(pr.colors, pr.icon, 'lg')}</span>
+              <span class="proj-card-body">
+                <span class="eyebrow">${esc(pr.org)} · ${esc(pr.period)}</span>
+                <strong>${esc(pr.name)}</strong>
+                <span class="muted">${esc(pr.tagline)}</span>
+                ${chips(pr.stack.slice(0, 3), 'sm')}
+              </span>
+            </button>`).join('')}
+        </div>
+      </div>`
+    };
   }
 
-  goHome();
-}
-
-function renderRecentApps() {
-  if (!recentList) return;
-
-  recentList.replaceChildren();
-  recentCount.textContent = `${appHistory.length} open`;
-  clearRecent.disabled = appHistory.length === 0;
-
-  if (appHistory.length === 0) {
-    const emptyMessage = document.createElement('p');
-    emptyMessage.className = 'recent-empty';
-    emptyMessage.textContent = 'No recent apps';
-    recentList.append(emptyMessage);
-    return;
+  function projectDetail(id) {
+    const pr = project(id);
+    if (!pr) return projectsList();
+    const i = D.projects.indexOf(pr);
+    const prev = D.projects[(i - 1 + D.projects.length) % D.projects.length];
+    const next = D.projects[(i + 1) % D.projects.length];
+    return {
+      title: pr.name,
+      parent: '/projects',
+      parentTitle: 'Projects',
+      html: `
+      <div class="page project" style="--c1:${pr.colors[0]};--c2:${pr.colors[1]}">
+        <header class="proj-hero">
+          ${appIcon(pr.colors, pr.icon, 'xl')}
+          <div>
+            <p class="eyebrow">${esc(pr.org)} · ${esc(pr.period)}</p>
+            <h1 class="display">${esc(pr.name)}</h1>
+            <p class="lead">${esc(pr.tagline)}</p>
+            ${chips([pr.kind === 'web' ? 'Web platform' : 'Flutter mobile app', pr.domain])}
+          </div>
+        </header>
+        <div class="proj-layout">
+          <div class="proj-visual">${phoneMock(pr)}</div>
+          <div class="proj-info">
+            <section class="card"><h3>Overview</h3><p class="muted">${esc(pr.summary)}</p></section>
+            <section class="card"><h3>What I built</h3><ul class="bullets">${pr.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></section>
+            <section class="card"><h3>Tech stack</h3>${chips(pr.stack)}</section>
+          </div>
+        </div>
+        <nav class="pager" aria-label="More projects">
+          <button class="pager-btn" type="button" data-go="/projects/${prev.id}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span><small>Previous</small>${esc(prev.name)}</span></button>
+          <button class="pager-btn next" type="button" data-go="/projects/${next.id}"><span><small>Next</small>${esc(next.name)}</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        </nav>
+      </div>`
+    };
   }
 
-  [...appHistory].reverse().forEach((appKey) => {
-    const content = appContents[appKey];
-    const appButton = document.createElement('button');
-    appButton.className = 'recent-card-open';
-    appButton.type = 'button';
-    appButton.innerHTML = `
-      <span class="recent-card-title">
-        <span class="recent-card-icon"><i class="fa-solid fa-window-maximize" aria-hidden="true"></i></span>
-        <span>${content.title}</span>
-      </span>
-      <span class="recent-card-preview"></span>
-    `;
-    appButton.querySelector('.recent-card-preview').textContent = content.body.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-    appButton.addEventListener('click', () => openApp(appKey));
-
-    const card = document.createElement('article');
-    card.className = 'recent-card';
-    card.append(appButton);
-
-    const closeButton = document.createElement('button');
-    closeButton.className = 'recent-card-close';
-    closeButton.type = 'button';
-    closeButton.setAttribute('aria-label', `Close ${content.title}`);
-    closeButton.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
-    closeButton.addEventListener('click', () => {
-      appHistory = appHistory.filter((key) => key !== appKey);
-      if (activeAppKey === appKey) hideWindow();
-      renderRecentApps();
-    });
-
-    card.append(closeButton);
-    recentList.append(card);
-  });
-}
-
-function openRecentApps() {
-  recentReturnAppKey = activeAppKey;
-  if (activeAppKey) hideWindow();
-  isRecentView = true;
-  renderRecentApps();
-  recentScreen.classList.add('active');
-  recentScreen.setAttribute('aria-hidden', 'false');
-}
-
-function clearRecentApps() {
-  appHistory = [];
-  recentReturnAppKey = null;
-  hideWindow();
-  renderRecentApps();
-}
-
-function minimizeWindow() {
-  appWindow.classList.toggle('minimized');
-  appWindow.classList.remove('maximized');
-}
-
-function maximizeWindow() {
-  const isMaximized = appWindow.classList.toggle('maximized');
-  if (isMaximized) {
-    appWindow.classList.remove('minimized');
+  /* ---------------- Skills ---------------- */
+  function skills() {
+    return {
+      title: 'Skills',
+      html: `
+      <div class="page">
+        ${pageHead('Skills', 'Tools I build with', 'A Flutter-first stack, backed by the APIs, data and deployment work that ship real products.')}
+        <section class="core-stack">
+          ${D.skills.core.map((s) => `<div class="core-tile"><i class="${s.icon}" aria-hidden="true"></i><span>${esc(s.name)}</span></div>`).join('')}
+        </section>
+        <section class="skill-groups">
+          ${D.skills.groups.map((g) => `
+            <article class="card">
+              <h3><i class="${g.icon}" aria-hidden="true"></i>${esc(g.name)}</h3>
+              ${chips(g.items)}
+            </article>`).join('')}
+        </section>
+        <section class="card">
+          <h3><i class="fa-solid fa-compass" aria-hidden="true"></i>Domains I’ve shipped in</h3>
+          ${chips(D.skills.domains, 'accent')}
+        </section>
+      </div>`
+    };
   }
-}
 
-controlButtons.forEach((button) => {
-  button.addEventListener('click', () => {
-    const action = button.dataset.action;
-    if (action === 'close') closeWindow();
-    if (action === 'minimize') minimizeWindow();
-    if (action === 'maximize') maximizeWindow();
-  });
-});
-
-if (navBack) {
-  navBack.addEventListener('click', goBack);
-}
-
-if (navHome) {
-  navHome.addEventListener('click', goHome);
-}
-
-if (navRecent) {
-  navRecent.addEventListener('click', openRecentApps);
-}
-
-if (clearRecent) {
-  clearRecent.addEventListener('click', clearRecentApps);
-}
-
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') {
-    if (isRecentView) goBack();
-    else closeWindow();
+  /* ---------------- Education ---------------- */
+  function education() {
+    return {
+      title: 'Education',
+      html: `
+      <div class="page">
+        ${pageHead('Education', 'Foundations')}
+        ${D.education.map((e) => `
+          <article class="card edu-card">
+            ${appIcon(['#fde047', '#eab308'], 'fa-solid fa-graduation-cap', 'lg')}
+            <div>
+              <p class="eyebrow">${esc(e.period)}</p>
+              <h3>${esc(e.degree)}</h3>
+              <p class="muted">${esc(e.school)}</p>
+              <span class="grade">${esc(e.grade)}</span>
+            </div>
+          </article>`).join('')}
+      </div>`
+    };
   }
-});
+
+  /* ---------------- Résumé ---------------- */
+  function resume() {
+    const rows = [
+      ['Role', `${P.role} · Teksinfo Global Services`],
+      ['Experience', `${D.experience.length} roles since Jun 2025`],
+      ['Education', `${D.education[0].degree} · ${D.education[0].grade}`],
+      ['Core stack', D.skills.core.map((s) => s.name).join(', ')],
+      ['Location', P.location]
+    ];
+    return {
+      title: 'Résumé',
+      html: `
+      <div class="page">
+        ${pageHead('Résumé', 'The one-page version')}
+        <section class="card resume-card">
+          <div class="paper" aria-hidden="true">
+            <strong>${esc(P.name)}</strong><span>${esc(P.role)}</span>
+            ${'<i></i>'.repeat(9)}
+          </div>
+          <div class="resume-actions">
+            <h3>${esc(P.name)} — Résumé</h3>
+            <p class="muted">Experience, projects, education and technical skills in a single PDF.</p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="${P.resume}" download><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>Download PDF</a>
+              <a class="btn" href="${P.resume}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>Open</a>
+            </div>
+          </div>
+        </section>
+        <h2 class="section-title">At a glance</h2>
+        <div class="list-group">
+          ${rows.map(([k, v]) => `<div class="list-row"><span class="list-label">${esc(k)}</span><span class="list-value">${esc(v)}</span></div>`).join('')}
+        </div>
+      </div>`
+    };
+  }
+
+  /* ---------------- Contact ---------------- */
+  function contact() {
+    const row = (href, icon, colors, label, value, extra = '') => `
+      <a class="list-row link" href="${href}" ${href.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>
+        ${appIcon(colors, icon, 'xs')}<span class="list-label">${label}</span><span class="list-value">${esc(value)}</span>${extra}
+        <i class="fa-solid fa-chevron-right list-chevron" aria-hidden="true"></i>
+      </a>`;
+    return {
+      title: 'Contact',
+      html: `
+      <div class="page">
+        ${pageHead('Contact', 'Let’s build something', 'Open to Flutter and mobile development roles and collaborations. The quickest way to reach me is email.')}
+        <div class="list-group">
+          ${row('mailto:' + P.email, 'fa-solid fa-envelope', ['#60a5fa', '#2563eb'], 'Email', P.email)}
+          ${row(P.phoneHref, 'fa-solid fa-phone', ['#4ade80', '#16a34a'], 'Phone', P.phone)}
+          ${row(P.linkedin, 'fa-brands fa-linkedin-in', ['#38bdf8', '#0a66c2'], 'LinkedIn', P.linkedinHandle)}
+          ${row(P.github, 'fa-brands fa-github', ['#6b7280', '#111827'], 'GitHub', P.githubHandle)}
+          <div class="list-row">${appIcon(['#fda4af', '#e11d48'], 'fa-solid fa-location-dot', 'xs')}<span class="list-label">Location</span><span class="list-value">${esc(P.location)}</span></div>
+        </div>
+        <button class="btn btn-block" type="button" data-copy-email><i class="fa-regular fa-copy" aria-hidden="true"></i>Copy email address</button>
+
+        <h2 class="section-title">Send a message</h2>
+        <form class="card compose" novalidate>
+          <label><span>Your name</span><input name="name" autocomplete="name" placeholder="Jane from Acme" required /></label>
+          <label><span>Message</span><textarea name="message" rows="4" placeholder="Hi Nisha, we’re hiring a Flutter developer…" required></textarea></label>
+          <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i>Compose email</button>
+          <p class="muted small">Opens your email app with the message ready to send.</p>
+        </form>
+      </div>`,
+      mount(root) {
+        root.querySelector('[data-copy-email]').addEventListener('click', () => copyText(P.email, 'Email address copied'));
+        root.querySelector('.compose').addEventListener('submit', (event) => {
+          event.preventDefault();
+          const form = new FormData(event.target);
+          const name = String(form.get('name') || '').trim();
+          const message = String(form.get('message') || '').trim();
+          if (!message) {
+            event.target.message.focus();
+            return;
+          }
+          const subject = `Hello from ${name || 'your portfolio'}`;
+          location.href = `mailto:${P.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message + (name ? `\n\n— ${name}` : ''))}`;
+        });
+      }
+    };
+  }
+
+  /* ---------------- Settings ---------------- */
+  const WALLPAPERS = [
+    { id: 'aurora', name: 'Aurora' },
+    { id: 'sunset', name: 'Sunset' },
+    { id: 'ocean', name: 'Ocean' }
+  ];
+  function settingsApp() {
+    return {
+      title: 'Settings',
+      html: `
+      <div class="page">
+        ${pageHead('Settings', 'Make it yours')}
+        <div class="list-group">
+          <div class="list-row profile-row">
+            <img src="${P.photo}" alt="" />
+            <span><strong>${esc(P.name)}</strong><span class="muted small">Portfolio · version 2.0</span></span>
+          </div>
+        </div>
+        <h2 class="section-title">Appearance</h2>
+        <div class="card">
+          <div class="appearance-picker" role="radiogroup" aria-label="Appearance">
+            ${['light', 'dark', 'auto'].map((mode) => `
+              <button class="appearance-option" type="button" role="radio" data-appearance="${mode}">
+                <span class="appearance-preview preview-${mode}"></span>
+                <span>${mode[0].toUpperCase() + mode.slice(1)}</span>
+              </button>`).join('')}
+          </div>
+        </div>
+        <h2 class="section-title">Wallpaper</h2>
+        <div class="card">
+          <div class="wallpaper-picker" role="radiogroup" aria-label="Wallpaper">
+            ${WALLPAPERS.map((w) => `
+              <button class="wallpaper-option" type="button" role="radio" data-wallpaper="${w.id}">
+                <span class="wallpaper-swatch wp-${w.id}"></span><span>${w.name}</span>
+              </button>`).join('')}
+          </div>
+        </div>
+        <h2 class="section-title">About this portfolio</h2>
+        <div class="list-group">
+          <div class="list-row"><span class="list-label">Built with</span><span class="list-value">HTML, CSS &amp; vanilla JavaScript</span></div>
+          <a class="list-row link" href="${P.source}" target="_blank" rel="noopener"><span class="list-label">Source code</span><span class="list-value">GitHub</span><i class="fa-solid fa-chevron-right list-chevron" aria-hidden="true"></i></a>
+        </div>
+      </div>`,
+      mount(root) {
+        const sync = () => {
+          root.querySelectorAll('[data-appearance]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.appearance === settings.appearance)));
+          root.querySelectorAll('[data-wallpaper]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.wallpaper === settings.wallpaper)));
+        };
+        root.addEventListener('click', (event) => {
+          const a = event.target.closest('[data-appearance]');
+          const w = event.target.closest('[data-wallpaper]');
+          if (a) settings.appearance = a.dataset.appearance;
+          if (w) settings.wallpaper = w.dataset.wallpaper;
+        });
+        sync();
+        return settings.onChange(sync);
+      }
+    };
+  }
+
+  /* ---------------- Terminal ---------------- */
+  function terminal() {
+    return {
+      title: 'Terminal',
+      html: '<div class="terminal" role="log" aria-label="Interactive terminal"></div>',
+      mount: (root, ctx) => window.Terminal.mount(root.querySelector('.terminal'), ctx)
+    };
+  }
+
+  const list = [
+    { id: 'about', name: 'About', blurb: 'Who I am', icon: 'fa-solid fa-user', colors: ['#7cb4ff', '#2563eb'], size: [780, 620], render: about, keywords: 'profile bio summary nisha' },
+    { id: 'experience', name: 'Experience', blurb: 'Where I’ve worked', icon: 'fa-solid fa-briefcase', colors: ['#fdba74', '#f97316'], size: [760, 640], render: experience, keywords: 'work jobs career' },
+    { id: 'projects', name: 'Projects', blurb: 'Apps I’ve built', icon: 'fa-solid fa-layer-group', colors: ['#c084fc', '#7c3aed'], size: [900, 640], render: (sub) => (sub ? projectDetail(sub) : projectsList()), keywords: 'portfolio work apps case study' },
+    { id: 'skills', name: 'Skills', blurb: 'Tools I build with', icon: 'fa-solid fa-code', colors: ['#4ade80', '#16a34a'], size: [760, 620], render: skills, keywords: 'stack technologies tech' },
+    { id: 'education', name: 'Education', blurb: 'B.Tech IT', icon: 'fa-solid fa-graduation-cap', colors: ['#fde047', '#eab308'], size: [600, 420], render: education, keywords: 'college degree university' },
+    { id: 'resume', name: 'Résumé', blurb: 'Download PDF', icon: 'fa-solid fa-file-lines', colors: ['#fca5a5', '#dc2626'], size: [640, 600], render: resume, keywords: 'cv resume pdf' },
+    { id: 'contact', name: 'Contact', blurb: 'Get in touch', icon: 'fa-solid fa-paper-plane', colors: ['#67e8f9', '#0891b2'], size: [600, 680], render: contact, keywords: 'email phone hire message linkedin' },
+    { id: 'terminal', name: 'Terminal', blurb: 'For the curious', icon: 'fa-solid fa-terminal', colors: ['#4b5563', '#111827'], size: [700, 460], render: terminal, keywords: 'shell cli console' },
+    { id: 'settings', name: 'Settings', blurb: 'Theme & wallpaper', icon: 'fa-solid fa-gear', colors: ['#d1d5db', '#6b7280'], size: [580, 640], render: settingsApp, keywords: 'theme dark light wallpaper appearance' }
+  ];
+
+  window.Apps = {
+    list,
+    get: (id) => list.find((a) => a.id === id),
+    view(appId, sub) {
+      const app = this.get(appId);
+      return app ? app.render(sub) : null;
+    }
+  };
+})();
