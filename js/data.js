@@ -12,7 +12,7 @@ window.PORTFOLIO = {
     city: 'Chennai',
     available: true,
     photo: 'assets/profile/nisha.jpg',
-    resume: 'assets/resume/G%20Rahmath%20Nisha.pdf',
+    resume: 'assets/resume/G%20Rahmath%20Nisha%20-%20Software%20Developer.pdf',
     email: 'rahmathnisha0502@gmail.com',
     phone: '+91 95972 79682',
     phoneHref: 'tel:+919597279682',

@@ -18,7 +18,7 @@ Open `index.html` in a browser, or use VS Code Live Server (port 5501 is preconf
 All text lives in **`js/data.js`**: profile, experience, projects, skills and education. Both the desktop and mobile views read from it.
 
 - **Project screenshots:** put images in `assets/screenshots/` and list them in that project's `screenshots` array. Projects without screenshots show a styled device mock-up.
-- **Résumé:** `assets/resume/G Rahmath Nisha.pdf`. To swap it, replace the file (or change `profile.resume` in `js/data.js`).
+- **Résumé:** `assets/resume/G Rahmath Nisha - Software Developer.pdf`. If you rename or replace the file, update `profile.resume` in `js/data.js` (and the `<noscript>` link in `index.html`) to match, or the download will break.
 - **"Open to work" badge:** set `profile.available` to `false` to hide it.
 
 ## Structure
