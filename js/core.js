@@ -124,7 +124,8 @@
     );
     const allSkills = [...new Set(D.skills.groups.flatMap((g) => g.items))];
     allSkills.forEach((skill) => {
-      const used = D.projects.filter((pr) => pr.stack.some((s) => s.toLowerCase() === skill.toLowerCase()));
+      const norm = (s) => s.toLowerCase().replace(/\s*\(.*\)$/, '').replace(/\.js$/, '');
+      const used = D.projects.filter((pr) => pr.stack.some((s) => norm(s) === norm(skill)));
       entries.push({
         kind: 'Skills', title: skill,
         subtitle: used.length ? 'Used in ' + used.map((u) => u.name).join(', ') : D.skills.groups.find((g) => g.items.includes(skill)).name,

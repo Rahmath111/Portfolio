@@ -78,7 +78,7 @@
                   <span class="period ${x.current ? 'period-current' : ''}">${x.current ? '<span class="live-dot"></span>' : ''}${esc(x.period)}</span>
                   <span class="muted small"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${esc(x.location)}</span>
                 </div>
-                <h3>${esc(x.role)}</h3>
+                <h3>${esc(x.role)}${x.type ? ` <span class="type-badge">${esc(x.type)}</span>` : ''}</h3>
                 <p class="tl-company">${esc(x.company)}</p>
                 ${x.highlight ? `<p class="callout"><i class="fa-solid fa-cube" aria-hidden="true"></i>${esc(x.highlight)}</p>` : ''}
                 <ul class="bullets">${x.points.map((pt) => `<li>${esc(pt)}</li>`).join('')}</ul>
@@ -210,7 +210,7 @@
       title: 'Skills',
       html: `
       <div class="page">
-        ${pageHead('Skills', 'Tools I build with', 'A Flutter-first stack, backed by the APIs, data and deployment work that ship real products.')}
+        ${pageHead('Skills', 'Tools I build with', 'Mobile and web, from design to deployment: the languages, frameworks and tools I ship real products with.')}
         <section class="core-stack">
           ${D.skills.core.map((s) => `<div class="core-tile"><i class="${s.icon}" aria-hidden="true"></i><span>${esc(s.name)}</span></div>`).join('')}
         </section>
@@ -253,8 +253,8 @@
   /* ---------------- Résumé ---------------- */
   function resume() {
     const rows = [
-      ['Role', `${P.role} · Teksinfo Global Services`],
-      ['Experience', `${D.experience.length} roles since Jun 2025`],
+      ['Role', `${D.experience[0].role} · ${D.experience[0].company}`],
+      ['Experience', '1+ year · 2 companies + 1 internship'],
       ['Education', `${D.education[0].degree} · ${D.education[0].grade}`],
       ['Core stack', D.skills.core.map((s) => s.name).join(', ')],
       ['Location', P.location]
@@ -297,7 +297,7 @@
       title: 'Contact',
       html: `
       <div class="page">
-        ${pageHead('Contact', 'Let’s build something', 'Open to Flutter and mobile development roles and collaborations. The quickest way to reach me is email.')}
+        ${pageHead('Contact', 'Let’s build something', 'Open to software, mobile and web development roles and collaborations. The quickest way to reach me is email.')}
         <div class="list-group">
           ${row('mailto:' + P.email, 'fa-solid fa-envelope', ['#60a5fa', '#2563eb'], 'Email', P.email)}
           ${row(P.phoneHref, 'fa-solid fa-phone', ['#4ade80', '#16a34a'], 'Phone', P.phone)}
@@ -310,7 +310,7 @@
         <h2 class="section-title">Send a message</h2>
         <form class="card compose" novalidate>
           <label><span>Your name</span><input name="name" autocomplete="name" placeholder="Jane from Acme" required /></label>
-          <label><span>Message</span><textarea name="message" rows="4" placeholder="Hi Nisha, we’re hiring a Flutter developer…" required></textarea></label>
+          <label><span>Message</span><textarea name="message" rows="4" placeholder="Hi Nisha, we’re hiring a developer…" required></textarea></label>
           <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i>Compose email</button>
           <p class="muted small">Opens your email app with the message ready to send.</p>
         </form>

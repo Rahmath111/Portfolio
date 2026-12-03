@@ -7,7 +7,7 @@ window.PORTFOLIO = {
   profile: {
     name: 'Rahmath Nisha G',
     firstName: 'Nisha',
-    role: 'Flutter Developer',
+    role: 'Software Developer',
     location: 'Chennai, Tamil Nadu, India',
     city: 'Chennai',
     available: true,
@@ -21,23 +21,24 @@ window.PORTFOLIO = {
     github: 'https://github.com/Rahmath111',
     githubHandle: 'Rahmath111',
     source: 'https://github.com/Rahmath111/Portfolio',
-    headline: 'I build mobile apps that feel intuitive, polished, and useful.',
+    headline: 'I design, build and deploy mobile and web apps that feel intuitive, polished and useful.',
     summary:
-      'Flutter developer combining mobile-first thinking, clean UI systems and practical product execution. ' +
-      'Currently a Junior Flutter Developer at Teksinfo Global Services, building UBill — an AI-powered billing and financial compliance app.',
+      'Mobile and web developer with 1+ year of experience across Flutter, Dart, Java, PHP, React, Node.js and Laravel, from design and development through to deployment. ' +
+      'I’ve built e-commerce, LMS and billing applications with a focus on clean code, performance and user-friendly solutions. ' +
+      'Currently at Teksinfo Global Services, building UBill, an AI-powered billing and GST filing app.',
     now: { text: 'Building UBill', org: 'Teksinfo Global Services', project: 'ubill' }
   },
 
   stats: [
-    { value: '3', label: 'Companies' },
+    { value: '1+', label: 'Years experience' },
     { value: '6', label: 'Projects' },
     { value: '8.6', label: 'CGPA' }
   ],
 
   focus: [
-    { icon: 'fa-solid fa-mobile-screen-button', title: 'Mobile apps', text: 'Cross-platform Flutter apps with BLoC state management and a modular, scalable structure.' },
-    { icon: 'fa-solid fa-plug', title: 'API integration', text: 'REST APIs, Firebase, local storage and payment gateways wired up reliably and fast.' },
-    { icon: 'fa-solid fa-rocket', title: 'End-to-end delivery', text: 'From UI to deployment — backend integration, performance tuning, DNS, SSL and servers.' }
+    { icon: 'fa-solid fa-pen-ruler', title: 'Design', text: 'Clean, responsive interfaces planned in Figma and built to feel right on phones, tablets and desktops.' },
+    { icon: 'fa-solid fa-code', title: 'Development', text: 'Mobile and web apps with Flutter, Laravel, Next.js and Node.js, backed by REST APIs, databases and BLoC architecture.' },
+    { icon: 'fa-solid fa-rocket', title: 'Deployment', text: 'Taking apps live on Plesk: DNS, SSL, databases and server maintenance, plus performance tuning after launch.' }
   ],
 
   experience: [
@@ -53,9 +54,9 @@ window.PORTFOLIO = {
         'Contributing to GST/TDS, invoicing, payroll, and inventory workflows.',
         'Implementing BLoC architecture for scalable state management and modular Flutter development.',
         'Integrating and optimizing REST APIs for reliable backend communication and responsive performance.',
-        'Worked on the Vanilla Beans e-commerce website.'
+        'Developed the Vanilla Beans e-commerce website and admin panel with Next.js, Node.js and MongoDB.'
       ],
-      tags: ['Flutter', 'BLoC', 'REST APIs', 'FinTech']
+      tags: ['Flutter', 'BLoC', 'Next.js', 'Node.js', 'MongoDB']
     },
     {
       role: 'Application & Website Developer',
@@ -72,7 +73,8 @@ window.PORTFOLIO = {
       tags: ['Flutter', 'PHP', 'Payments', 'Plesk']
     },
     {
-      role: 'Flutter Developer',
+      role: 'Flutter Developer Intern',
+      type: 'Internship',
       company: 'Priyonix',
       location: 'Thanjavur, Tamil Nadu',
       period: 'Jun 2025 — Jul 2025',
@@ -129,13 +131,14 @@ window.PORTFOLIO = {
       icon: 'fa-solid fa-seedling',
       colors: ['#e7c58f', '#a16207'],
       summary:
-        'An online store selling natural vanilla beans (Gourmet, Grade A and Grade B pods from India and Madagascar) to home bakers and food manufacturers, with bulk supply enquiries.',
+        'An online store selling natural vanilla beans (Gourmet, Grade A and Grade B pods from India and Madagascar) to home bakers and food manufacturers, with bulk supply enquiries and an admin panel for running the store. Built with Next.js, Node.js and MongoDB.',
       features: [
         'Product catalogue by grade and origin',
         'Retail ordering and bulk-supply enquiries',
+        'Admin panel for managing the store',
         'Fast, SEO-friendly pages for organic search'
       ],
-      stack: ['React', 'Next.js'],
+      stack: ['Next.js', 'Node.js', 'MongoDB'],
       links: { web: 'https://vanillabeans.in/' },
       screenshots: []
     },
@@ -242,17 +245,18 @@ window.PORTFOLIO = {
   skills: {
     core: [
       { name: 'Flutter', icon: 'fa-solid fa-mobile-screen-button' },
-      { name: 'Dart', icon: 'fa-solid fa-bullseye' },
-      { name: 'BLoC', icon: 'fa-solid fa-diagram-project' },
-      { name: 'REST APIs', icon: 'fa-solid fa-plug' },
-      { name: 'Firebase', icon: 'fa-solid fa-fire' }
+      { name: 'Laravel', icon: 'fa-brands fa-laravel' },
+      { name: 'Next.js', icon: 'fa-solid fa-n' },
+      { name: 'Node.js', icon: 'fa-brands fa-node-js' },
+      { name: 'MySQL', icon: 'fa-solid fa-database' }
     ],
     groups: [
-      { name: 'Mobile', icon: 'fa-solid fa-mobile-screen', items: ['Flutter', 'Dart', 'BLoC', 'Responsive UI', 'Local Storage', 'Clean Architecture'] },
-      { name: 'Backend & Data', icon: 'fa-solid fa-server', items: ['REST APIs', 'Firebase', 'PHP', 'Laravel', 'MySQL', 'Authentication'] },
-      { name: 'Integrations', icon: 'fa-solid fa-credit-card', items: ['Payments', 'Video Streaming', 'Admin Dashboards'] },
-      { name: 'Web', icon: 'fa-solid fa-code', items: ['HTML', 'CSS', 'JavaScript', 'React', 'Next.js', 'Bootstrap'] },
-      { name: 'Deployment & Tools', icon: 'fa-solid fa-cloud-arrow-up', items: ['Plesk', 'DNS & SSL', 'Git'] }
+      { name: 'Programming Languages', icon: 'fa-solid fa-terminal', items: ['Java', 'Dart', 'PHP', 'JavaScript', 'SQL'] },
+      { name: 'Frameworks & Libraries', icon: 'fa-solid fa-layer-group', items: ['HTML5', 'CSS3', 'Flutter', 'Laravel (Basic)', 'React.js', 'React Native', 'Node.js', 'Next.js', 'Bootstrap'] },
+      { name: 'Mobile & Web Development', icon: 'fa-solid fa-mobile-screen', items: ['Android App Development', 'Cross-Platform Development', 'Responsive Web Design', 'REST API Integration', 'BLoC Architecture'] },
+      { name: 'Databases', icon: 'fa-solid fa-database', items: ['MySQL', 'Firebase', 'MongoDB'] },
+      { name: 'Deployment & Integrations', icon: 'fa-solid fa-cloud-arrow-up', items: ['Plesk Deployment', 'DNS & SSL', 'Server Maintenance', 'Payment Gateways', 'Video Streaming', 'Admin Panels'] },
+      { name: 'Developer & Technical Tools', icon: 'fa-solid fa-screwdriver-wrench', items: ['Android Studio', 'Xcode', 'Visual Studio Code', 'Git', 'GitHub', 'Postman', 'Plesk', 'Figma', 'Power BI', 'MS Office'] }
     ],
     domains: ['FinTech', 'EdTech', 'E-Commerce', 'Medical Education']
   },
